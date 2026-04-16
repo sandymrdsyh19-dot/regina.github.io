@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Utama</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100dvh; /* FIX ANDROID */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: url('foto.jpg') no-repeat center/cover;
+}
+
+/* overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255,192,203,0.2);
+    backdrop-filter: blur(5px);
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* FOTO LOVE RESPONSIVE */
+.love-img {
+    width: 90vw;
+    max-width: 260px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+
+    clip-path: path("M 125 220 C 20 140, 0 60, 60 30 C 100 10, 125 50, 125 50 C 125 50, 150 10, 190 30 C 250 60, 230 140, 125 220 Z");
+
+    box-shadow: 0 0 20px pink;
+}
+
+/* tombol */
+.button {
+    margin-top: 30px;
+    padding: 14px 20px;
+    width: 100%;
+    max-width: 300px;
+
+    background: pink;
+    color: white;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    box-shadow: 0 0 10px pink;
+    transition: 0.3s;
+}
+
+.button:active {
+    transform: scale(0.95);
+}
+
+.arrow {
+    font-size: 18px;
+}
+
+/* biar aman kalau layar kecil banget */
+@media (max-height: 500px) {
+    body {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="foto.jpg" class="love-img">
+
+    <a href="loading.html" class="button">
+        Klik untuk ke selanjutnya <span class="arrow">➜</span>
+    </a>
+
+</div>
+
+</body>
+</html>

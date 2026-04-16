@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        overflow: hidden;
+
+        /* GANTI BACKGROUND DI SINI */
+        background: url('background.jpg') no-repeat center/cover;
+    }
+
+    /* Overlay biar lebih soft */
+    body::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 182, 193, 0.2);
+        backdrop-filter: blur(5px);
+        z-index: 0;
+    }
+
+    .container {
+        z-index: 2;
+        text-align: center;
+    }
+
+    /* Loading Bar */
+    .loading-box {
+        width: 80vw;
+        max-width: 300px;
+    }
+
+    .bar {
+        width: 100%;
+        height: 12px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.3);
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .progress {
+        height: 100%;
+        width: 0%;
+        background: pink;
+        border-radius: 20px;
+        box-shadow: 0 0 10px pink, 0 0 20px pink;
+        transition: width 0.2s;
+    }
+
+    .percent {
+        color: pink;
+        font-weight: bold;
+        font-size: 16px;
+        text-shadow: 0 0 5px pink;
+    }
+
+    .text {
+        margin-top: 10px;
+        color: pink;
+        font-weight: bold;
+        text-shadow: 0 0 5px pink;
+    }
+
+    /* Love particles */
+    .love {
+        position: absolute;
+        color: pink;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) scale(1);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="loading-box">
+        <div class="bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percent" id="percent">0%</div>
+    </div>
+
+    <div class="text">Tunggu sebentar ya...</div>
+</div>
+
+<script>
+    let progress = document.getElementById("progress");
+    let percentText = document.getElementById("percent");
+
+    let value = 0;
+
+    let interval = setInterval(() => {
+        value++;
+        progress.style.width = value + "%";
+        percentText.innerText = value + "%";
+
+        if (value >= 100) {
+            clearInterval(interval);
+
+            // PINDAH HALAMAN
+            setTimeout(() => {
+                window.location.href = "halaman1.html"; // ganti sesuai halaman lo
+            }, 500);
+        }
+    }, 40);
+
+    // Generate love particles
+    function createLove() {
+        let love = document.createElement("div");
+        love.classList.add("love");
+        love.innerHTML = "❤";
+
+        love.style.left = Math.random() * 100 + "vw";
+        love.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(love);
+
+        setTimeout(() => {
+            love.remove();
+        }, 6000);
+    }
+
+    setInterval(createLove, 300);
+</script>
+
+</body>
+</html>

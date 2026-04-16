@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polaroid Music Aesthetic</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('bg.jpg') no-repeat center/cover;
+  overflow-x: hidden;
+  text-align: center;
+}
+.text-bawah{
+    font-size: 20px;
+    color: black;
+}
+
+/* CONTAINER */
+.container {
+  padding: 20px;
+}
+
+/* POLAROID */
+.polaroid {
+  width: 90%;
+  max-width: 280px;
+  background: white;
+  padding: 10px 10px 35px;
+  margin: 20px auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  border-radius: 12px;
+}
+
+.polaroid img {
+  width: 80%;
+  border-radius: 6px;
+}
+
+/* PLAYER */
+.player {
+  margin-top: 10px;
+}
+
+.progress {
+  width: 100%;
+  height: 6px;
+  background: #ddd;
+  border-radius: 10px;
+  position: relative;
+  margin: 10px 0;
+}
+
+.circle {
+  width: 14px;
+  height: 14px;
+  background: pink;
+  border-radius: 50%;
+  position: absolute;
+  top: -4px;
+  left: 0;
+}
+
+button {
+  background: pink;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* GALERI RESPONSIVE */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.photo {
+  width: 40%;
+  max-width: 180px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+/* POSISI AWAL TERBANG */
+.photo:nth-child(1) { transform: translateX(-200px) translateY(-100px) scale(0.3) rotate(-30deg); }
+.photo:nth-child(2) { transform: translateX(200px) translateY(-150px) scale(0.3) rotate(30deg); }
+.photo:nth-child(3) { transform: translateX(-150px) translateY(200px) scale(0.3) rotate(-20deg); }
+.photo:nth-child(4) { transform: translateX(150px) translateY(200px) scale(0.3) rotate(20deg); }
+.photo:nth-child(5) { transform: translateY(-250px) scale(0.3) rotate(10deg); }
+
+.photo.show {
+  animation: flyIn 1s ease forwards, float 3s ease-in-out infinite;
+}
+
+/* ANIMASI */
+@keyframes flyIn {
+  0% { opacity: 0; }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* PARTIKEL */
+.star {
+ position: absolute;
+  bottom: 0;
+  color: yellow;
+  animation: float 6s linear infinite;
+  z-index: 11111;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10px); }
+  to { transform: translateY(100vh); }
+}
+
+/* RESPONSIVE TAMBAHAN */
+@media (min-width: 600px) {
+  .photo {
+    width: 150px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- POLAROID -->
+  <div class="polaroid">
+    <img src="polaroid.jpg">
+
+    <div class="player">
+      <div class="progress">
+        <div class="circle" id="circle"></div>
+      </div>
+
+      <button onclick="playMusic()">Play</button>
+      <p class="text-bawah">KLIK YA
+
+      </p>
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="music">
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- GALERI -->
+  <div class="gallery">
+    <img src="1.jpg" class="photo">
+    <img src="2.jpg" class="photo">
+    <img src="3.jpg" class="photo">
+    <img src="4.jpg" class="photo">
+    <img src="5.jpg" class="photo">
+  </div>
+
+</div>
+
+<script>
+let music = document.getElementById("music");
+let circle = document.getElementById("circle");
+let photos = document.querySelectorAll(".photo");
+
+function playMusic() {
+  music.play();
+
+  // progress animasi
+  let width = 0;
+  let interval = setInterval(() => {
+    if (width >= 100) {
+      clearInterval(interval);
+    } else {
+      width++;
+      circle.style.left = width + "%";
+    }
+  }, 200);
+
+  // foto muncul satu per satu
+  photos.forEach((photo, i) => {
+    setTimeout(() => {
+      photo.classList.add("show");
+    }, i * 1000);
+  });
+}
+
+// PARTIKEL
+for (let i = 0; i < 50; i++) {
+  let star = document.createElement("div");
+  star.classList.add("star");
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
